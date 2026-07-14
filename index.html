@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Language Embedded Sparse Voxel Fusion for Open-Vocabulary 3D Scene Understanding">
+  <meta name="keywords" content="3DGS, SVRaster, Open-Vocabulary, 3D Scene Understanding, AM-RADIO">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LESV: Language Embedded Sparse Voxel Fusion</title>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧊</text></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./packages/definitive-image-comparison-slider-master/src/dics.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script src="./packages/definitive-image-comparison-slider-master/src/dics.js"></script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', domReady);
+
+    function domReady() {
+      var b = document.querySelectorAll('.b-dics');
+      b.forEach(element =>
+        new Dics({
+          container: element,
+          textPosition: 'top'
+        })
+      );
+    } 
+  </script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">LESV: Language Embedded Sparse Voxel Fusion for Open-Vocabulary 3D Scene Understanding</h1>
+          <!-- <h2 class="subtitle is-3" style="margin-top:1rem">ECCV 2026 Submission</h2> -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=nxjndxUAAAAJ">Fusang Wang</a><sup>1,2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=S3zYmOYAAAAJ">Nathan Piasco</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=0jLPiLYAAAAJ">Moussab Bennehar</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=bRgp2lUAAAAJ">Luis Roldão</a><sup>1</sup>,
+            </span>
+            <br>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=fjUPMcYAAAAJ">Dzmitry Tsishkou</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=8IMaM0QAAAAJ">Fabien Moutarde</a><sup>2</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Noah's Ark, Huawei Paris Research Center, France</span><br>
+            <span class="author-block"><sup>2</sup>Center for Robotics, Mines Paris-PSL, France</span><br>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop is-centered has-text-centered">
+    <div class="hero-body">
+      <img src="./static/images/teaser.png" alt="LESV Teaser Image" style="max-width: 100%; height: auto;"/>
+      <p class="has-text-justified" style="margin-top: 15px;">
+        <strong>LESV</strong> enables precise, open-vocabulary 3D scene understanding by registering dense AM-RADIO features onto an explicit Sparse Voxel Representation.
+        This deterministic volume fusion achieves SoTA performance in 2D/3D object retrieval and point cloud understanding,
+        while drastically reducing feature lifting and preprocessing times compared to 3DGS baselines.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Recent advancements in open-vocabulary 3D scene understanding heavily rely on 3D Gaussian Splatting (3DGS) to register vision-language features into 3D space. 
+            We identify two critical limitations in these approaches:
+          </p>
+          <ul>
+            <li><strong>Spatial ambiguity:</strong> 3DGS represents scenes using unstructured, overlapping Gaussians, which complicates feature registration and causes semantic bleeding.</li>
+            <li><strong>Multi-level semantic ambiguity:</strong> Pooling features over object-level SAM masks dilutes fine-grained details and introduces massive computational overhead during preprocessing.</li>
+          </ul>
+          <p>
+            We present a novel framework that leverages Sparse Voxel Rasterization (SVRaster) as a structured representation, 
+            with confidence-aware feature registration process that suppresses the semantic spillover artifacts.
+            Furthermore, we resolve multi-level ambiguity by exploiting the emerging dense alignment properties of the AM-RADIO foundation model,
+            bypassing the computational bottlenecks of hierarchical mask preprocessing pipeline.
+          </p>
+          <br>
+          <p><strong>LESV Highlights:</strong></p>
+          <ul>
+            <li>✅ <strong>Highly Efficient:</strong> Drastically reduces per-scene preprocessing time to ~14 minutes, an over 8x speedup compared to LangSplat and LangSplatV2.</li>
+            <li>✅ <strong>Scalable Processing:</strong> $\mathcal{O}(1)$ memory complexity during feature fusion, avoiding the RAM bottleneck in Dr.splat.</li>
+            <li>✅ <strong>SOTA Accuracy:</strong> SoTA performance on 3D Native Task like LERF 3D object retrieval and ScanNet point cloud understanding benchmark.</li>
+            <li>✅ <strong>Dense Features:</strong> Utilizes language-aligned spatial tokens from AM-RADIO for fine-grained sub-part isolation.</li>
+          </ul>  
+        </div>
+      </div>
+    </div>
+    </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Methodology</h2>
+        <div class="content has-text-justified">
+          <p>
+            To overcome the geometric limitations of 3DGS, LESV adopts <strong>Sparse Voxel Rasterization (SVRaster)</strong> as a structured representation. 
+            SVRaster organizes explicit sparse voxels within a hierarchical grid and utilizes view-dependent Morton sorting to ensure strict depth ordering.
+            This explicit volume allows us to assign high-dimensional language features purely based on local geometry. 
+          </p>
+          <p>
+            During feature lifting, we introduce a Depth Confidence mechanism that down-weights view-inconsistent projections, ensuring a robust and clean feature field.
+            Finally, by passing images through the <strong>AM-RADIO</strong> foundation model and applying self-correcting sliding window upsampling,
+            we resolve complex part-to-whole semantic ambiguities without hierarchical mask preprocessing.
+          </p>
+          <div class="has-text-centered" style="margin-top: 20px; margin-bottom: 20px;">
+            <img src="./static/images/method_overview.png" alt="LESV Pipeline Overview" style="width: 90%; border-radius: 8px;">
+            <p class="is-size-7 has-text-grey">Overview of the LESV Architecture featuring AM-RADIO feature extraction and Confidence Gating[cite: 2].</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Key Results</h2>
+        <div class="content has-text-justified">
+          
+          <h3 class="title is-4">Open-Vocabulary 3D Object Retrieval (LERF)</h3>
+          <p>
+            On the LERF benchmark, LESV establishes a new state-of-the-art for 3D object retrieval, achieving the highest average mIoU of 56.11% and Acc@25 of 85.21%. 
+            Unlike unstructured 3DGS baselines, LESV concentrates activation onto targeted regions, differentiating between multi-level semantic queries like "bear", "bear nose", and "bear legs".
+          </p>
+
+          <style>
+            /* Grid Styles */
+            .latex-comparison-grid {
+              display: grid;
+              grid-template-columns: 120px repeat(4, 1fr);
+              gap: 4px;
+              align-items: center;
+              margin-bottom: 20px;
+            }
+            .scannet-grid {
+              display: grid;
+              grid-template-columns: 120px repeat(3, 1fr);
+              gap: 4px;
+              align-items: center;
+              margin-bottom: 15px;
+            }
+            .query-header {
+              font-family: 'Courier New', Courier, monospace;
+              font-size: 0.95rem;
+              font-weight: bold;
+              text-align: center;
+              padding-bottom: 5px;
+            }
+            .method-label {
+              font-size: 0.9rem;
+              font-weight: 600;
+              text-align: right;
+              padding-right: 15px;
+              margin: auto 0;
+              white-space: nowrap;
+            }
+            .latex-comparison-grid img, .scannet-grid img {
+              width: 100%;
+              height: auto;
+              display: block;
+              border: 1px solid #eee;
+              border-radius: 4px;
+            }
+
+            /* Tab Styles */
+            .tab-pane { display: none; animation: fadeIn 0.3s ease-in-out; }
+            .tab-pane.is-active { display: block; }
+            .tab-method-title { 
+              font-family: 'Courier New', Courier, monospace; 
+              font-weight: bold; 
+              font-size: 1rem; 
+              margin-bottom: 8px; 
+            }
+            @keyframes fadeIn { 
+              from { opacity: 0; transform: translateY(5px); } 
+              to { opacity: 1; transform: translateY(0); } 
+            }
+          </style>
+
+          <div class="has-text-centered" style="margin-top: 20px; margin-bottom: 30px;">
+            
+            <div class="latex-comparison-grid">
+              <div></div>
+              <div class="query-header">"bowl"</div>
+              <div class="query-header">"cabinet"</div>
+              <div class="query-header">"corn"</div>
+              <div class="query-header">"sink"</div>
+
+              <div class="method-label">LangSplat [6]</div>
+              <div><img src="./static/images/lerf_v3/langsplat/bowl.png" alt="LangSplat bowl"></div>
+              <div><img src="./static/images/lerf_v3/langsplat/cabinet.png" alt="LangSplat cabinet"></div>
+              <div><img src="./static/images/lerf_v3/langsplat/corn.png" alt="LangSplat wavy noodles"></div>
+              <div><img src="./static/images/lerf_v3/langsplat/sink.png" alt="LangSplat yellow desk"></div>
+
+              <div class="method-label">Dr.Splat [4]</div>
+              <div><img src="./static/images/lerf_v3/drsplat/bowl.png" alt="Dr.Splat bowl"></div>
+              <div><img src="./static/images/lerf_v3/drsplat/cabinet.png" alt="Dr.Splat cabinet"></div>
+              <div><img src="./static/images/lerf_v3/drsplat/corn.png" alt="Dr.Splat wavy noodles"></div>
+              <div><img src="./static/images/lerf_v3/drsplat/sink.png" alt="Dr.Splat yellow desk"></div>
+
+              <div class="method-label">LESV (Ours)</div>
+              <div><img src="./static/images/lerf_v3/ours/bowl.png" alt="Ours bowl"></div>
+              <div><img src="./static/images/lerf_v3/ours/cabinet.png" alt="Ours cabinet"></div>
+              <div><img src="./static/images/lerf_v3/ours/corn.png" alt="Ours wavy noodles"></div>
+              <div><img src="./static/images/lerf_v3/ours/sink.png" alt="Ours yellow desk"></div>
+            </div>
+
+            <div class="container" style="margin-top: 40px; margin-bottom: 20px;">
+              <div class="tabs is-centered is-toggle is-toggle-rounded is-small" id="query-tabs">
+                <ul>
+                  <li class="is-active" data-target="tab-miffy">
+                    <a><span class="icon is-small"><i class="fas fa-search"></i></span><span>"miffy"</span></a>
+                  </li>
+                  <li data-target="tab-coffee-mug">
+                    <a><span class="icon is-small"><i class="fas fa-search"></i></span><span>"coffee mug"</span></a>
+                  </li>
+                  <li data-target="tab-tea">
+                    <a><span class="icon is-small"><i class="fas fa-search"></i></span><span>"tea in a glass"</span></a>
+                  </li>
+                  <li data-target="tab-coffee">
+                    <a><span class="icon is-small"><i class="fas fa-search"></i></span><span>"coffee"</span></a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="tab-content">
+                <div id="tab-miffy" class="tab-pane is-active">
+                  <div class="columns is-mobile is-centered">
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LangSplat [6]</div>
+                      <img src="./static/images/lerf_v3/langsplat/miffy.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">Dr.Splat [4]</div>
+                      <img src="./static/images/lerf_v3/drsplat/miffy.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LESV (Ours)</div>
+                      <img src="./static/images/lerf_v3/ours/miffy.png" style="width:100%; border-radius:4px; border:1px solid #ddd; box-shadow: 0 0 8px rgba(0,0,0,0.1);">
+                    </div>
+                  </div>
+                </div>
+
+                <div id="tab-coffee-mug" class="tab-pane">
+                  <div class="columns is-mobile is-centered">
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LangSplat [6]</div>
+                      <img src="./static/images/lerf_v3/langsplat/coffee_mug.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">Dr.Splat [4]</div>
+                      <img src="./static/images/lerf_v3/drsplat/coffee_mug.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LESV (Ours)</div>
+                      <img src="./static/images/lerf_v3/ours/coffee_mug.png" style="width:100%; border-radius:4px; border:1px solid #ddd; box-shadow: 0 0 8px rgba(0,0,0,0.1);">
+                    </div>
+                  </div>
+                </div>
+
+                <div id="tab-tea" class="tab-pane">
+                  <div class="columns is-mobile is-centered">
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LangSplat [6]</div>
+                      <img src="./static/images/lerf_v3/langsplat/tea_in_a_glass.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">Dr.Splat [4]</div>
+                      <img src="./static/images/lerf_v3/drsplat/tea_in_a_glass.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LESV (Ours)</div>
+                      <img src="./static/images/lerf_v3/ours/tea_in_a_glass.png" style="width:100%; border-radius:4px; border:1px solid #ddd; box-shadow: 0 0 8px rgba(0,0,0,0.1);">
+                    </div>
+                  </div>
+                </div>
+
+                <div id="tab-coffee" class="tab-pane">
+                  <div class="columns is-mobile is-centered">
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LangSplat [6]</div>
+                      <img src="./static/images/lerf_v3/langsplat/coffee.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">Dr.Splat [4]</div>
+                      <img src="./static/images/lerf_v3/drsplat/coffee.png" style="width:100%; border-radius:4px; border:1px solid #ddd;">
+                    </div>
+                    <div class="column is-one-third">
+                      <div class="tab-method-title">LESV (Ours)</div>
+                      <img src="./static/images/lerf_v3/ours/coffee.png" style="width:100%; border-radius:4px; border:1px solid #ddd; box-shadow: 0 0 8px rgba(0,0,0,0.1);">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="is-size-7 has-text-justified has-text-grey" style="line-height: 1.5; padding: 0 10px;">
+              <b>Qualitative comparison of 3D object retrieval on the LERF benchmark.</b> We compare our method against LangSplat and Dr.Splat across various text queries. Our method demonstrates sharper semantic boundaries and eliminates the spatial spillover artifacts common in unstructured 3DGS methods.
+            </p>
+          </div>
+
+          <h3 class="title is-4" style="margin-top: 50px;">Open-Vocabulary Point Cloud Understanding (ScanNet)</h3>
+          <p>
+            For open-vocabulary point cloud understanding evaluated across 19, 15, and 10-class configurations on the ScanNet dataset, LESV significantly outperforms leading 3DGS-based baselines. Specifically, on the highly challenging 19-class split, our method achieves a massive +21.56% absolute improvement in mIoU (53.22% vs. 31.66%) and a +21.77% leap in mAcc compared to Dr. Splat. Qualitatively, LESV exhibits significantly reduced "semantic bleeding" at object intersections and preserves highly accurate spatial boundaries across varying levels of semantic granularity.
+          </p>
+
+          <div class="has-text-centered" style="margin-top: 30px; margin-bottom: 40px;">
+
+        <h4 class="title is-5" style="margin-bottom: 20px;">Interactive Feature Space (PCA) Comparison</h4>
+        <div class="columns is-centered is-desktop">
+          
+          <div class="column is-half">
+            <div style="font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 1rem; margin-bottom: 10px;">Dr.Splat [4]</div>
+            <div class="sketchfab-embed-wrapper">
+              <iframe title="drsplat_pca_visualization" 
+                      frameborder="0" 
+                      allowfullscreen 
+                      mozallowfullscreen="true" 
+                      webkitallowfullscreen="true" 
+                      allow="autoplay; fullscreen; xr-spatial-tracking" 
+                      xr-spatial-tracking 
+                      execution-while-out-of-viewport 
+                      execution-while-not-rendered 
+                      web-share 
+                      style="width: 100%; height: 400px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"
+                      src="https://sketchfab.com/models/fc4db517718844ddbdcbc70f468fc835/embed?autostart=1">
+              </iframe>
+            </div>
+          </div>
+
+          <div class="column is-half">
+            <div style="font-family: 'Courier New', Courier, monospace; font-weight: bold; font-size: 1rem; margin-bottom: 10px;">LESV (Ours)</div>
+            <div class="sketchfab-embed-wrapper">
+              <iframe title="LESV PCA Feature Map" 
+                      frameborder="0" 
+                      allowfullscreen 
+                      mozallowfullscreen="true" 
+                      webkitallowfullscreen="true" 
+                      allow="autoplay; fullscreen; xr-spatial-tracking" 
+                      xr-spatial-tracking 
+                      execution-while-out-of-viewport 
+                      execution-while-not-rendered 
+                      web-share 
+                      style="width: 100%; height: 400px; border-radius: 8px; box-shadow: 0 0 12px rgba(0,0,0,0.15); border: 2px solid #f5f5f5;"
+                      src="https://sketchfab.com/models/bbba86b3a2b94482ad97df7130aac574/embed?autostart=1">
+              </iframe>
+            </div>
+          </div>
+          
+        </div>
+        <p class="is-size-7 has-text-grey" style="margin-bottom: 40px;">
+          <b>Interactive 3D Visualization (Example Scene):</b> Use your mouse/touch to rotate, pan, and zoom. Notice how LESV maintains much sharper feature boundaries compared to the semantic bleeding visible in Dr.Splat.
+        </p>
+
+            <h4 class="title is-5" style="margin-bottom: 20px;">Static Feature Space (PCA) Overview</h4>
+            <div class="scannet-grid">
+              <div></div>
+              <div class="query-header">Scene 0062</div>
+              <div class="query-header">Scene 0140</div>
+              <div class="query-header">Scene 0400</div>
+
+              <div class="method-label">RGB GT</div>
+              <div><img src="./static/images/scannet_v3/0062/rgb.png" alt="Scene 0062 RGB GT"></div>
+              <div><img src="./static/images/scannet_v3/0140/rgb.png" alt="Scene 0140 RGB GT"></div>
+              <div><img src="./static/images/scannet_v3/0400/rgb.png" alt="Scene 0400 RGB GT"></div>
+
+              <div class="method-label">Dr.Splat [4]</div>
+              <div><img src="./static/images/scannet_v3/0062/pca_drsplat.png" alt="Scene 0062 Dr.Splat PCA"></div>
+              <div><img src="./static/images/scannet_v3/0140/pca_drsplat.png" alt="Scene 0140 Dr.Splat PCA"></div>
+              <div><img src="./static/images/scannet_v3/0400/pca_drsplat.png" alt="Scene 0400 Dr.Splat PCA"></div>
+
+              <div class="method-label">LESV (Ours)</div>
+              <div><img src="./static/images/scannet_v3/0062/pca_ours.png" alt="Scene 0062 Ours PCA"></div>
+              <div><img src="./static/images/scannet_v3/0140/pca_ours.png" alt="Scene 0140 Ours PCA"></div>
+              <div><img src="./static/images/scannet_v3/0400/pca_ours.png" alt="Scene 0400 Ours PCA"></div>
+            </div>
+            <p class="is-size-7 has-text-grey" style="margin-bottom: 40px;">(a) PCA visualization of feature-transferred point clouds across multiple scenes.</p>
+
+            <h4 class="title is-5" style="margin-bottom: 20px;">Open-Vocabulary Segmentation Results</h4>
+            <div class="scannet-grid">
+              <div></div>
+              <div class="query-header">Scene 0062</div>
+              <div class="query-header">Scene 0140</div>
+              <div class="query-header">Scene 0400</div>
+
+              <div class="method-label">Semantic GT</div>
+              <div><img src="./static/images/scannet_v3/0062/gt_19.png" alt="Scene 0062 Semantic GT"></div>
+              <div><img src="./static/images/scannet_v3/0140/gt_19.png" alt="Scene 0140 Semantic GT"></div>
+              <div><img src="./static/images/scannet_v3/0400/gt_19.png" alt="Scene 0400 Semantic GT"></div>
+
+              <div class="method-label">Dr.Splat [4]</div>
+              <div><img src="./static/images/scannet_v3/0062/pred_drsplat.png" alt="Scene 0062 Dr.Splat Pred"></div>
+              <div><img src="./static/images/scannet_v3/0140/pred_drsplat.png" alt="Scene 0140 Dr.Splat Pred"></div>
+              <div><img src="./static/images/scannet_v3/0400/pred_drsplat.png" alt="Scene 0400 Dr.Splat Pred"></div>
+
+              <div class="method-label">LESV (Ours)</div>
+              <div><img src="./static/images/scannet_v3/0062/pred_ours.png" alt="Scene 0062 Ours Pred"></div>
+              <div><img src="./static/images/scannet_v3/0140/pred_ours.png" alt="Scene 0140 Ours Pred"></div>
+              <div><img src="./static/images/scannet_v3/0400/pred_ours.png" alt="Scene 0400 Ours Pred"></div>
+            </div>
+            <p class="is-size-7 has-text-grey" style="margin-bottom: 20px;">(b) Open-vocabulary point cloud segmentation results (19 classes).</p>
+            
+            <p class="is-size-7 has-text-justified has-text-grey" style="line-height: 1.5; padding: 0 10px;">
+              <b>Qualitative Comparison on ScanNet.</b> We compare feature representations (PCA) and raw segmentation accuracy. Across diverse scenes, LESV provides significantly sharper object boundaries and more robust semantic assignments than existing 3DGS methods.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('#query-tabs li');
+    const tabContents = document.querySelectorAll('.tab-pane');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('is-active'));
+        tabContents.forEach(content => content.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const targetId = tab.getAttribute('data-target');
+        document.getElementById(targetId).classList.add('is-active');
+      });
+    });
+  });
+</script>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 has-text-centered">Application: Large-Scale Urban Scene Understanding</h2>
+        <div class="content has-text-justified">
+          <p>
+            Beyond bounded indoor scenes, LESV's $\mathcal{O}(1)$ memory footprint and structured voxel geometry make it highly scalable to unbounded, large-scale environments. To demonstrate this, we deployed our pipeline on the autonomous driving dataset <strong>KITTI-360</strong>. 
+          </p>
+          <p>
+            The framework successfully performs precise open-vocabulary segmentation on large, low-texture semantic classes (e.g., "road", "side walk") as well as small, fine-grained instances (e.g., "traffic sign 30"). Furthermore, the deterministic nature of our explicit 3D feature registration enables robust downstream applications, such as language-guided 3D scene editing.
+          </p>
+
+          <h3 class="title is-4" style="margin-top: 30px;">Open-Vocabulary Segmentation</h3>
+          <div class="columns is-multiline is-mobile has-text-centered" style="margin-top: 10px;">
+            <div class="column is-half">
+              <img src="./static/images/kitti_v2/road.png" alt="KITTI-360 road segmentation" style="width: 100%; border-radius: 6px; border: 1px solid #eee;">
+              <p class="is-size-6" style="font-family: 'Courier New', Courier, monospace; margin-top: 5px;">"road"</p>
+            </div>
+            <div class="column is-half">
+              <img src="./static/images/kitti_v2/side_walk.png" alt="KITTI-360 side walk segmentation" style="width: 100%; border-radius: 6px; border: 1px solid #eee;">
+              <p class="is-size-6" style="font-family: 'Courier New', Courier, monospace; margin-top: 5px;">"side walk"</p>
+            </div>
+            <div class="column is-half">
+              <img src="./static/images/kitti_v2/vegatation.png" alt="KITTI-360 vegetation segmentation" style="width: 100%; border-radius: 6px; border: 1px solid #eee;">
+              <p class="is-size-6" style="font-family: 'Courier New', Courier, monospace; margin-top: 5px;">"vegetation"</p>
+            </div>
+            <div class="column is-half">
+              <img src="./static/images/kitti_v2/traffic sign_30.png" alt="KITTI-360 traffic sign 30 segmentation" style="width: 100%; border-radius: 6px; border: 1px solid #eee;">
+              <p class="is-size-6" style="font-family: 'Courier New', Courier, monospace; margin-top: 5px;">"traffic sign 30"</p>
+            </div>
+          </div>
+          <p class="is-size-7 has-text-centered has-text-grey" style="margin-bottom: 40px;">
+            <b>Open-vocabulary segmentation on KITTI-360 for various text queries.</b> LESV cleanly segments both large geometric structures and fine-grained traffic objects in unbounded scenes.
+          </p>
+
+          <h3 class="title is-4" style="margin-top: 40px;">Language-Guided Scene Editing</h3>
+          <div class="has-text-centered" style="margin-top: 20px;">
+            <img src="./static/images/kitti_v2/scene_edit.png" alt="KITTI-360 Scene Editing" style="width: 75%; max-width: 800px; border-radius: 8px; border: 1px solid #eee; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+            <p class="is-size-7 has-text-justified has-text-grey" style="margin-top: 15px; padding: 0 10%;">
+              <b>Scene editing example on the KITTI-360 dataset.</b> From top to bottom: original rendering, open-vocabulary object retrieval focusing on "red car", and the novel view rendering after dynamically changing the color of the targeted vehicle to black by modifying its SH coefficients.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="content">
+        <p>
+          We thank <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> for the website template.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
