@@ -103,17 +103,19 @@
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <span class="link-block">
-                <a href="#"
+
+              <!-- <span class="link-block">
+                <a href="https://arxiv.org/abs/2604.01388"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
                   </span>
                   <span>Paper</span>
                 </a>
-              </span>
+              </span> -->
+
               <span class="link-block">
-                <a href="#"
+                <a href="https://arxiv.org/abs/2604.01388"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="ai ai-arxiv"></i>
@@ -176,7 +178,7 @@
           <ul>
             <li>✅ <strong>Highly Efficient:</strong> Drastically reduces per-scene preprocessing time to ~14 minutes, an over 8x speedup compared to LangSplat and LangSplatV2.</li>
             <li>✅ <strong>Scalable Processing:</strong> $\mathcal{O}(1)$ memory complexity during feature fusion, avoiding the RAM bottleneck in Dr.splat.</li>
-            <li>✅ <strong>SOTA Accuracy:</strong> SoTA performance on 3D Native Task like LERF 3D object retrieval and ScanNet point cloud understanding benchmark.</li>
+            <li>✅ <strong>SOTA Accuracy:</strong> SoTA performance on ScanNet point cloud understanding benchmark. Competitive performance on LERF 2D and 3D object retrieval benchmark with 90% less time.</li>
             <li>✅ <strong>Dense Features:</strong> Utilizes language-aligned spatial tokens from AM-RADIO for fine-grained sub-part isolation.</li>
           </ul>  
         </div>
@@ -219,10 +221,12 @@
         <div class="content has-text-justified">
           
           <h3 class="title is-4">Open-Vocabulary 3D Object Retrieval (LERF)</h3>
-          <p>
-            On the LERF benchmark, LESV establishes a new state-of-the-art for 3D object retrieval, achieving the highest average mIoU of 56.11% and Acc@25 of 85.21%. 
-            Unlike unstructured 3DGS baselines, LESV concentrates activation onto targeted regions, differentiating between multi-level semantic queries like "bear", "bear nose", and "bear legs".
-          </p>
+          
+          <ul>
+            <li>LESV eliminates the spillover artifacts common in 3DGS, as shown in the "sink" example.</li>
+            <li>It isolates fine-grained sub-parts, such as the "corn" within the ramen.</li>
+            <li>It enables precise segmentation of extremely small objects, like the "miffy".</li>
+          </ul>
 
           <style>
             /* Grid Styles */
@@ -402,12 +406,13 @@
 
           <h3 class="title is-4" style="margin-top: 50px;">Open-Vocabulary Point Cloud Understanding (ScanNet)</h3>
           <p>
-            For open-vocabulary point cloud understanding evaluated across 19, 15, and 10-class configurations on the ScanNet dataset, LESV significantly outperforms leading 3DGS-based baselines. Specifically, on the highly challenging 19-class split, our method achieves a massive +21.56% absolute improvement in mIoU (53.22% vs. 31.66%) and a +21.77% leap in mAcc compared to Dr. Splat. Qualitatively, LESV exhibits significantly reduced "semantic bleeding" at object intersections and preserves highly accurate spatial boundaries across varying levels of semantic granularity.
+            LESV establishes a new SoTA on ScanNet open-vocabulary point cloud understanding, outperforming the leading 3DGS baseline, Dr. Splat, by <strong>+21.56% mIoU</strong> (ScanNet19).
+            Qualitatively, LESV reduces "semantic bleeding" at object intersections and preserves more accurate segmentation boundaries.
           </p>
 
           <div class="has-text-centered" style="margin-top: 30px; margin-bottom: 40px;">
 
-        <h4 class="title is-5" style="margin-bottom: 20px;">Interactive Feature Space (PCA) Comparison</h4>
+        <h4 class="title is-5" style="margin-bottom: 20px;">PCA Visualization of Feature-Transferred Point Clouds</h4>
         <div class="columns is-centered is-desktop">
           
           <div class="column is-half">
@@ -453,7 +458,7 @@
           <b>Interactive 3D Visualization (Example Scene):</b> Use your mouse/touch to rotate, pan, and zoom. Notice how LESV maintains much sharper feature boundaries compared to the semantic bleeding visible in Dr.Splat.
         </p>
 
-            <h4 class="title is-5" style="margin-bottom: 20px;">Static Feature Space (PCA) Overview</h4>
+            <!-- <h4 class="title is-5" style="margin-bottom: 20px;">Static Feature Space (PCA) Overview</h4> -->
             <div class="scannet-grid">
               <div></div>
               <div class="query-header">Scene 0062</div>
@@ -536,10 +541,12 @@
         <h2 class="title is-3 has-text-centered">Application: Large-Scale Urban Scene Understanding</h2>
         <div class="content has-text-justified">
           <p>
-            Beyond bounded indoor scenes, LESV's $\mathcal{O}(1)$ memory footprint and structured voxel geometry make it highly scalable to unbounded, large-scale environments. To demonstrate this, we deployed our pipeline on the autonomous driving dataset <strong>KITTI-360</strong>. 
+            Beyond bounded indoor scenes, LESV's $\mathcal{O}(1)$ memory footprint make it highly scalable to unbounded, large-scale environments. 
+            To demonstrate this, we deployed our pipeline on the autonomous driving dataset <strong>KITTI-360</strong>. 
           </p>
           <p>
-            The framework successfully performs precise open-vocabulary segmentation on large, low-texture semantic classes (e.g., "road", "side walk") as well as small, fine-grained instances (e.g., "traffic sign 30"). Furthermore, the deterministic nature of our explicit 3D feature registration enables robust downstream applications, such as language-guided 3D scene editing.
+            We showcase open-vocabulary segmentation on large, low-texture semantic classes.
+            LESV further enables robust downstream applications, such as language-guided 3D scene editing.
           </p>
 
           <h3 class="title is-4" style="margin-top: 30px;">Open-Vocabulary Segmentation</h3>
@@ -584,7 +591,9 @@
     <div class="columns is-centered">
       <div class="content">
         <p>
-          We thank <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> for the website template.
+          We thank <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> for the website template,
+           <a href="https://github.com/kaist-ami/Dr-Splat">Dr. Splat</a>, <a href="https://github.com/minghanqin/LangSplat">LangSplat</a> and 
+           <a href="https://github.com/yanmin-wu/OpenGaussian">OpenGaussian</a> for their open-source codebases!
         </p>
       </div>
     </div>
